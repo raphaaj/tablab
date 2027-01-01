@@ -1,7 +1,7 @@
 name: Approve and Merge Dependabot's Pull Requests
 
 on:
-  pull_request_target:
+  pull_request:
 
 permissions:
   pull-requests: write
@@ -10,11 +10,12 @@ permissions:
 jobs:
   dependabot-auto-approve-and-merge:
     runs-on: ubuntu-latest
-    if: ${{ github.actor == 'dependabot[bot]' }}
+    # GITHUB_TOKEN can't merge changes to workflow files, so GitHub Actions updates are merged by hand.
+    if: ${{ github.actor == 'dependabot[bot]' && !startsWith(github.head_ref, 'dependabot/github_actions/') }}
     steps:
       - name: Fetch metadata
         id: dependabot-metadata
-        uses: dependabot/fetch-metadata@v1.1.1
+        uses: dependabot/fetch-metadata@v3
         with:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
       

@@ -4,4 +4,21 @@ updates:
     directory: '/'
     open-pull-requests-limit: 10
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
+    groups:
+      minor-and-patch:
+        update-types:
+          - 'minor'
+          - 'patch'
+    ignore:
+      # Blocked by ts-jest and typescript-eslint, which don't support TypeScript 7 yet.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
+      # Blocked by rollup-plugin-dts, which doesn't support Rollup 5 yet.
+      - dependency-name: 'rollup'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
