@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, next]
+    branches: [main]
   pull_request:
-    branches: [main, next]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -61,3 +61,17 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           parallel-finished: true
+
+  ci-success:
+    needs: ci
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    permissions: {}
+
+    steps:
+      - name: Check that every matrix job succeeded
+        run: |
+          echo "Matrix result: $MATRIX_RESULT"
+          [ "$MATRIX_RESULT" = "success" ]
+        env:
+          MATRIX_RESULT: ${{ needs.ci.result }}
