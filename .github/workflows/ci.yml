@@ -62,10 +62,8 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           parallel-finished: true
 
-  # The check to require on main. Its name must stay independent of the Node versions in the matrix.
   ci-success:
     needs: ci
-    # Without always(), a failed matrix would skip this job, and GitHub treats skipped required checks as passing.
     if: ${{ always() }}
     runs-on: ubuntu-latest
     permissions: {}
