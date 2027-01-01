@@ -10,12 +10,12 @@ updates:
         update-types:
           - 'minor'
           - 'patch'
+        # Updated in its own pull request, which the auto-merge workflow leaves for manual review.
+        exclude-patterns:
+          - 'tsdown'
     ignore:
       # Blocked by typescript-eslint, which doesn't support TypeScript 7 yet.
       - dependency-name: 'typescript'
-        update-types: ['version-update:semver-major']
-      # Blocked by rollup-plugin-dts, which doesn't support Rollup 5 yet.
-      - dependency-name: 'rollup'
         update-types: ['version-update:semver-major']
 
   - package-ecosystem: 'github-actions'

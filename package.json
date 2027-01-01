@@ -10,14 +10,20 @@
     "parser"
   ],
   "type": "module",
-  "main": "./lib/index.cjs.cjs",
-  "module": "./lib/index.es.mjs",
+  "main": "./lib/index.es.mjs",
   "types": "./lib/index.d.ts",
   "exports": {
-    "require": "./lib/index.cjs.cjs",
-    "import": "./lib/index.es.mjs",
-    "types": "./lib/index.d.ts"
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.es.mjs"
+    },
+    "./lib/index.es.min.mjs": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.es.min.mjs"
+    },
+    "./package.json": "./package.json"
   },
+  "sideEffects": false,
   "files": [
     "/lib"
   ],
@@ -25,10 +31,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "prebuild": "pnpm run build:clean",
-    "build": "rollup -c rollup.config.js",
-    "postbuild": "rimraf lib/**/",
-    "build:clean": "rimraf lib",
+    "build": "tsdown",
+    "validate:package": "pnpm pack --out package.tgz && publint run package.tgz --strict && attw package.tgz --profile esm-only",
     "preapi-docs": "pnpm run api-docs:clean",
     "api-docs": "typedoc --out api-docs --name \"Tablab\" --readme \"none\" --includeVersion --excludePrivate src/index.ts",
     "api-docs:clean": "rimraf api-docs",
@@ -64,17 +68,15 @@
     }
   },
   "devDependencies": {
-    "@rollup/plugin-terser": "^1.1.0",
-    "@rollup/plugin-typescript": "^12.4.0",
+    "@arethetypeswrong/cli": "^0.18.6",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.3.0",
     "eslint-plugin-tsdoc": "^0.5.4",
     "prettier": "^3.10.3",
+    "publint": "^0.3.25",
     "rimraf": "^6.1.7",
-    "rollup": "^4.71.1",
-    "rollup-plugin-dts": "^6.5.1",
-    "tslib": "^2.9.1",
+    "tsdown": "0.23.13",
     "typedoc": "0.28.20",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.79.0",

@@ -6,6 +6,7 @@ coverage
 
 # production
 lib
+package.tgz
 
 # misc
 .vscode

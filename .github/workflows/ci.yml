@@ -57,6 +57,9 @@ jobs:
       - name: Build project
         run: pnpm run build
 
+      - name: Validate package
+        run: pnpm run validate:package
+
   finish:
     needs: ci
     runs-on: ubuntu-latest
