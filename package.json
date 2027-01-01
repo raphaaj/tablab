@@ -21,6 +21,9 @@
   "files": [
     "/lib"
   ],
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "prebuild": "npm run build:clean",
     "build": "rollup -c rollup.config.js",
