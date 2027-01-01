@@ -12,8 +12,7 @@ export type FailedWriteResultDescriptionTemplateFunction = (
 ) => string;
 
 export type FailedWriteResultDescriptionTemplate =
-  | string
-  | FailedWriteResultDescriptionTemplateFunction;
+  string | FailedWriteResultDescriptionTemplateFunction;
 
 export type FailedWriteResultDescriptionTemplateProvider = Record<
   InvalidInstructionReason,
