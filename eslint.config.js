@@ -1,4 +1,4 @@
-import tseslint from '@typescript-eslint/eslint-plugin';
+import tseslint from 'typescript-eslint';
 import tsdoc from 'eslint-plugin-tsdoc';
 import prettierConfig from 'eslint-config-prettier/flat';
 
@@ -6,7 +6,7 @@ export default [
   {
     ignores: ['node_modules', 'coverage', 'lib', '.vscode', 'api-docs'],
   },
-  ...tseslint.configs['flat/recommended'],
+  ...tseslint.configs.recommended,
   {
     files: ['**/*.{ts,tsx,mts,cts}'],
     plugins: { tsdoc },
