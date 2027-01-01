@@ -134,8 +134,7 @@ describe(`[${RepeatInstructionWriter.name}]`, () => {
       );
 
       instructionWritersToRepeat.forEach(
-        (instructionWriter) =>
-          (instructionWriter.writeOnTab = jest.fn(instructionWriter.writeOnTab))
+        (instructionWriter) => (instructionWriter.writeOnTab = vi.fn(instructionWriter.writeOnTab))
       );
       const writeResult = instructionWriter.writeOnTab(tab);
 
@@ -175,8 +174,7 @@ describe(`[${RepeatInstructionWriter.name}]`, () => {
       );
 
       instructionWritersToRepeat.forEach(
-        (instructionWriter) =>
-          (instructionWriter.writeOnTab = jest.fn(instructionWriter.writeOnTab))
+        (instructionWriter) => (instructionWriter.writeOnTab = vi.fn(instructionWriter.writeOnTab))
       );
       const writeResult = instructionWriter.writeOnTab(tab);
 
@@ -219,8 +217,7 @@ describe(`[${RepeatInstructionWriter.name}]`, () => {
       );
 
       instructionWritersToRepeat.forEach(
-        (instructionWriter) =>
-          (instructionWriter.writeOnTab = jest.fn(instructionWriter.writeOnTab))
+        (instructionWriter) => (instructionWriter.writeOnTab = vi.fn(instructionWriter.writeOnTab))
       );
       const writeResult = instructionWriter.writeOnTab(tab);
 

@@ -80,31 +80,33 @@ describe(`[${EnclosuresHelper.name}]`, () => {
   });
 
   describe('[getOpeningEnclosureFromEnclosureType]', () => {
-    const openingAngleBracket = EnclosuresHelper.getOpeningEnclosureFromEnclosureType(
-      Enclosure.AngleBrackets
-    );
+    it('should return the opening enclosure for each enclosure type', () => {
+      const openingAngleBracket = EnclosuresHelper.getOpeningEnclosureFromEnclosureType(
+        Enclosure.AngleBrackets
+      );
 
-    const openingCurlyBracket = EnclosuresHelper.getOpeningEnclosureFromEnclosureType(
-      Enclosure.CurlyBrackets
-    );
+      const openingCurlyBracket = EnclosuresHelper.getOpeningEnclosureFromEnclosureType(
+        Enclosure.CurlyBrackets
+      );
 
-    const openingParentheses = EnclosuresHelper.getOpeningEnclosureFromEnclosureType(
-      Enclosure.Parentheses
-    );
+      const openingParentheses = EnclosuresHelper.getOpeningEnclosureFromEnclosureType(
+        Enclosure.Parentheses
+      );
 
-    const openingRoundBracket = EnclosuresHelper.getOpeningEnclosureFromEnclosureType(
-      Enclosure.RoundBrackets
-    );
+      const openingRoundBracket = EnclosuresHelper.getOpeningEnclosureFromEnclosureType(
+        Enclosure.RoundBrackets
+      );
 
-    const openingSquareBracket = EnclosuresHelper.getOpeningEnclosureFromEnclosureType(
-      Enclosure.SquareBrackets
-    );
+      const openingSquareBracket = EnclosuresHelper.getOpeningEnclosureFromEnclosureType(
+        Enclosure.SquareBrackets
+      );
 
-    expect(openingAngleBracket).toBe('<');
-    expect(openingCurlyBracket).toBe('{');
-    expect(openingParentheses).toBe('(');
-    expect(openingRoundBracket).toBe('(');
-    expect(openingSquareBracket).toBe('[');
+      expect(openingAngleBracket).toBe('<');
+      expect(openingCurlyBracket).toBe('{');
+      expect(openingParentheses).toBe('(');
+      expect(openingRoundBracket).toBe('(');
+      expect(openingSquareBracket).toBe('[');
+    });
   });
 
   describe('[getValueInsideEnclosure]', () => {

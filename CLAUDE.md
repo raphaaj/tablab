@@ -9,11 +9,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 pnpm install                 # install dependencies
 
 # Test
-pnpm test                    # run all tests
-pnpm exec jest <pattern>     # run single test file, e.g. pnpm exec jest parser
+pnpm test                    # run all tests (Vitest)
+pnpm test <path>             # run single test file, e.g. pnpm test tests/parser/parser.test.ts
 pnpm run test:coverage       # tests + coverage report
 
-# Lint & format
+# Type check, lint & format
+pnpm run typecheck           # tsc on src + tests (Vitest does not check types)
 pnpm run lint                # ESLint (src + tests)
 pnpm run lint:fix            # ESLint with auto-fix
 pnpm run prettier:check      # check formatting

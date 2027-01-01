@@ -51,7 +51,7 @@ describe(`[${FooterInstructionWriter.name}]`, () => {
       const instructionWriter = new FooterInstructionWriter({ parsedInstruction, footer });
       const tab = new Tab();
 
-      tab.writeFooter = jest.fn();
+      tab.writeFooter = vi.fn();
       const writeResult = instructionWriter.writeOnTab(tab);
 
       expect(tab.writeFooter).toHaveBeenCalledWith(footer);

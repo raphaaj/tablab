@@ -104,7 +104,7 @@ describe(`[${MergeInstructionWriter.name}]`, () => {
       });
       const tab = new Tab();
 
-      tab.writeParallelNotes = jest.fn();
+      tab.writeParallelNotes = vi.fn();
       const writeResult = instructionWriter.writeOnTab(tab);
 
       expect(tab.writeParallelNotes).toHaveBeenCalledWith(notesToMerge);
@@ -130,7 +130,7 @@ describe(`[${MergeInstructionWriter.name}]`, () => {
       });
       const tab = new Tab();
 
-      tab.writeParallelNotes = jest.fn();
+      tab.writeParallelNotes = vi.fn();
       const writeResult = instructionWriter.writeOnTab(tab);
 
       expect(tab.writeParallelNotes).not.toHaveBeenCalled();

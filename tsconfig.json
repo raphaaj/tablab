@@ -8,8 +8,9 @@
     "outDir": "lib",
     "strict": true,
     "esModuleInterop": true,
+    "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["jest"]
+    "types": ["vitest/globals"]
   },
   "include": ["src/**/*", "tests/**/*"]
 }

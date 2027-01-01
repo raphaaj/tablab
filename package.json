@@ -32,10 +32,11 @@
     "preapi-docs": "pnpm run api-docs:clean",
     "api-docs": "typedoc --out api-docs --name \"Tablab\" --readme \"none\" --includeVersion --excludePrivate src/index.ts",
     "api-docs:clean": "rimraf api-docs",
-    "test": "jest",
+    "test": "vitest run",
     "pretest:coverage": "pnpm run test:clean",
-    "test:coverage": "jest --coverage",
+    "test:coverage": "vitest run --coverage",
     "test:clean": "rimraf coverage",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint ./src ./tests",
     "lint:fix": "eslint ./src ./tests --fix",
     "prettier:check": "prettier --check ./src ./tests",
@@ -65,20 +66,18 @@
   "devDependencies": {
     "@rollup/plugin-terser": "^1.1.0",
     "@rollup/plugin-typescript": "^12.4.0",
-    "@types/jest": "^30.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.3.0",
     "eslint-plugin-tsdoc": "^0.5.4",
-    "jest": "^30.5.2",
     "prettier": "^3.10.3",
     "rimraf": "^6.1.7",
     "rollup": "^4.71.1",
     "rollup-plugin-dts": "^6.5.1",
-    "ts-jest": "^29.4.16",
-    "ts-node": "^10.9.2",
     "tslib": "^2.9.1",
     "typedoc": "0.28.20",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.79.0"
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
   }
 }

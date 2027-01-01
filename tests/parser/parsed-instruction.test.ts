@@ -95,7 +95,7 @@ describe(`[${ParsedInstruction.name}]`, () => {
         ...parsedInstructionData,
       });
 
-      instructionWriter.writeOnTab = jest.fn();
+      instructionWriter.writeOnTab = vi.fn();
       parsedInstruction.writeOnTab(tab);
 
       expect(instructionWriter.writeOnTab).toHaveBeenCalledWith(tab);
@@ -133,7 +133,7 @@ describe(`[${ParsedInstruction.name}]`, () => {
         ...parsedInstructionData,
       });
 
-      instructionWriter.writeOnTab = jest.fn();
+      instructionWriter.writeOnTab = vi.fn();
       parsedInstruction.writeOnTab(tab);
 
       expect(instructionWriter.writeOnTab).toHaveBeenCalledWith(tab);

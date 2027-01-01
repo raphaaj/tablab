@@ -45,7 +45,7 @@ describe(`[${BaseInstructionWriter.name}]`, () => {
         tab,
       });
 
-      const internalWriteOnTabSpy = jest
+      const internalWriteOnTabSpy = vi
         .spyOn(instructionWriter, 'internalWriteOnTab')
         .mockImplementation(() => expectedResult);
 
@@ -63,7 +63,7 @@ describe(`[${BaseInstructionWriter.name}]`, () => {
       const instructionWriter = new TestInstructionWriter({ parsedInstruction });
       const tab = new Tab();
 
-      const internalWriteOnTabSpy = jest
+      const internalWriteOnTabSpy = vi
         .spyOn(instructionWriter, 'internalWriteOnTab')
         .mockImplementation(() => {
           throw new Error('test');

@@ -41,6 +41,9 @@ jobs:
       - name: Check code formatting
         run: pnpm run prettier:check
 
+      - name: Check types
+        run: pnpm run typecheck
+
       - name: Run tests
         run: pnpm run test:coverage
 

@@ -962,7 +962,7 @@ describe(`[${InternalInstructionWriterFactory.name}]`, () => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const factoryPrototype = InternalInstructionWriterFactory.prototype as any;
         const oldInstructionWriterBuilder = factoryPrototype[instructionWriterBuilder];
-        const buildInstructionWriterSpy = jest
+        const buildInstructionWriterSpy = vi
           .spyOn(factoryPrototype, instructionWriterBuilder)
           .mockImplementationOnce((parsedInstruction) => {
             (parsedInstruction as ParsedInstructionData).method = null;
@@ -1005,7 +1005,7 @@ describe(`[${InternalInstructionWriterFactory.name}]`, () => {
         const factoryPrototype = InternalInstructionWriterFactory.prototype as any;
         const oldMethodInstructionArgumentsValidation =
           factoryPrototype[methodInstructionArgumentsValidation];
-        const methodInstructionArgumentsValidationSpy = jest
+        const methodInstructionArgumentsValidationSpy = vi
           .spyOn(factoryPrototype, methodInstructionArgumentsValidation)
           .mockImplementationOnce((parsedInstruction) => {
             (parsedInstruction as ParsedInstructionData).method = null;
@@ -1046,7 +1046,7 @@ describe(`[${InternalInstructionWriterFactory.name}]`, () => {
         const factoryPrototype = InternalInstructionWriterFactory.prototype as any;
         const oldMethodInstructionTargetsValidation =
           factoryPrototype[methodInstructionTargetsValidation];
-        const methodInstructionTargetsValidationSpy = jest
+        const methodInstructionTargetsValidationSpy = vi
           .spyOn(factoryPrototype, methodInstructionTargetsValidation)
           .mockImplementationOnce((parsedInstruction) => {
             (parsedInstruction as ParsedInstructionData).method = null;
