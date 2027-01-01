@@ -34,7 +34,7 @@ const { Tab, Note } = require('tablab');
 
 Tools that cannot load ES modules with `require` need to be updated or stay on 1.0.0.
 
-**If you use TypeScript in a CommonJS project**, set `module` to `nodenext` (TypeScript 5.8 or later) or `node20` (TypeScript 5.9 or later). With `node16` or `node18`, TypeScript reports an error when a CommonJS file loads an ES module.
+**If you use TypeScript in a CommonJS project** with `module` set to `node16` or `node18`, change it to `nodenext` (TypeScript 5.8 or later) or `node20` (TypeScript 5.9 or later). With the old values, TypeScript reports an error when a CommonJS file loads an ES module. Other `module` settings, such as `commonjs`, do not need to change.
 
 **If you use a script tag**, replace the UMD or IIFE bundle and the `Tablab` global with a module script:
 
