@@ -25,11 +25,11 @@ jobs:
         env:
           TAG_NAME: ${{ github.ref_name }}
 
-      - name: Check that the changelog has an entry for the version
+      - name: Check that the changelog has a dated entry for the version
         run: |
           version="${TAG_NAME#v}"
-          if ! grep -q "^## \[${version//./\\.}\]" CHANGELOG.md; then
-            echo "::error::CHANGELOG.md has no \"## [$version]\" entry."
+          if ! grep -q "^## \[${version//./\\.}\] - ([0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\})$" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no dated entry for this version (expected \"## [$version] - (YYYY-MM-DD)\")."
             exit 1
           fi
         env:
