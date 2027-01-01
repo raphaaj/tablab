@@ -21,7 +21,8 @@ pnpm run prettier:check      # check formatting
 pnpm run prettier:write      # apply formatting
 
 # Build
-pnpm run build               # compile via Rollup → lib/
+pnpm run build               # compile via tsdown → lib/
+pnpm run validate:package    # pack, then check with publint and attw (build first)
 pnpm run api-docs            # generate TypeDoc API docs → api-docs/
 ```
 
@@ -62,7 +63,13 @@ Stateless utilities: `EnclosuresHelper` (bracket matching), `StringHelper` (numb
 
 ## Build output
 
-Rollup bundles `src/index.ts` into `lib/` as CJS, ESM, UMD, IIFE — each with a minified variant. Types are bundled separately via `rollup-plugin-dts` from the intermediate `lib/index.d.ts`.
+tsdown (`tsdown.config.ts`) bundles `src/index.ts` into `lib/` as ESM only, compiled to ES2022:
+
+- `index.es.mjs`: the package entry point.
+- `index.es.min.mjs`: minified bundle for browsers and CDNs, also exported as `tablab/lib/index.es.min.mjs`.
+- `index.d.ts`: type declarations shared by both bundles.
+
+Re-export types from `src/index.ts` with the `type` modifier; the build fails without it. tsdown is pinned to an exact version and its updates are never merged automatically. See `docs/adr/0001-ship-esm-only.md` for why there is no CommonJS, UMD, or IIFE output.
 
 ## Agent skills
 
