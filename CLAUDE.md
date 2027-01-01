@@ -59,3 +59,17 @@ Stateless utilities: `EnclosuresHelper` (bracket matching), `StringHelper` (numb
 ## Build output
 
 Rollup bundles `src/index.ts` into `lib/` as CJS, ESM, UMD, IIFE — each with a minified variant. Types are bundled separately via `rollup-plugin-dts` from the intermediate `lib/index.d.ts`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are tracked in GitHub Issues for `raphaaj/tablab`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical triage roles use their default label names. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
