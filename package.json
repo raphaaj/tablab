@@ -45,6 +45,7 @@
     "lint:fix": "eslint ./src ./tests --fix",
     "prettier:check": "prettier --check ./src ./tests",
     "prettier:write": "prettier --write ./src ./tests",
+    "release:version": "pnpm version --message \"chore(release): %s\"",
     "prepublishOnly": "pnpm run build"
   },
   "repository": {

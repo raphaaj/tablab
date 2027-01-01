@@ -1,0 +1,98 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that the tag matches the package version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "$TAG_NAME" != "v$version" ]; then
+            echo "::error::Tag $TAG_NAME does not match package version $version (expected v$version)."
+            exit 1
+          fi
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+
+      - name: Check that the changelog has an entry for the version
+        run: |
+          version="${TAG_NAME#v}"
+          if ! grep -q "^## \[${version//./\\.}\]" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no \"## [$version]\" entry."
+            exit 1
+          fi
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      # Release builds don't use a dependency cache, so another workflow run can't tamper with them.
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint project files
+        run: pnpm run lint
+
+      - name: Check code formatting
+        run: pnpm run prettier:check
+
+      - name: Check types
+        run: pnpm run typecheck
+
+      - name: Run tests
+        run: pnpm run test
+
+      - name: Build project
+        run: pnpm run build
+
+      - name: Validate package
+        run: pnpm run validate:package
+
+      - name: Upload the validated package
+        uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: package.tgz
+          if-no-files-found: error
+
+  # Only this job can authenticate to npm, and it runs no project or dependency code.
+  # It has no checkout because npm refuses to run in the repository, where devEngines requires pnpm.
+  stage:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+
+    steps:
+      # Staged publishing needs npm 11.15.0 or later. Node 24.18.0 is the first 24.x to include one.
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '^24.18.0'
+          package-manager-cache: false
+
+      - name: Download the validated package
+        uses: actions/download-artifact@v8
+        with:
+          name: package
+
+      - name: Stage the package on npm
+        run: npm stage publish ./package.tgz
