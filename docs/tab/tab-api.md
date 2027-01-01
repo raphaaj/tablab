@@ -3,7 +3,7 @@
 The `Tab` class provides methods to write a tablature. An instance of it can be created as indicated below:
 
 ```js
-const { Tab } = require('tablab');
+import { Tab } from 'tablab';
 
 const tab = new Tab();
 ```
@@ -187,7 +187,7 @@ A note is a representation of an instruction to be written to a specific string 
 In the example below, the created note indicates that, at the first string, the instruction `5` should be written.
 
 ```js
-const { Note } = require('tablab');
+import { Note } from 'tablab';
 
 const simpleNote = new Note(1, '5');
 ```
