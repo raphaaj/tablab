@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [2.0.0] - (Unreleased)
+## [2.0.0] - (2027-01-01)
 
 Tablab is now an ES module package for Node 24 and later. The public API and the tablature output are the same as in 1.0.0, so only how you load the package may need to change.
 
