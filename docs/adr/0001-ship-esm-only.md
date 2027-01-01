@@ -10,7 +10,7 @@ Tablab 1.0.0 shipped CommonJS, ESM, UMD, and IIFE bundles, each with a minified 
 ## Consequences
 
 - `require('tablab')` still works, but it returns an ES module namespace object. The `exports` map uses the `default` condition because an `import` condition would make `require` fail.
-- CommonJS TypeScript projects need compiler settings that allow `require` of an ES module, such as `module: "nodenext"`.
+- CommonJS TypeScript projects that set `module` to `node16` or `node18` get a compile error, and must change it to `node20` or `nodenext`.
 - Tools that cannot load ES modules, and pages that use the `Tablab` global, must migrate or stay on 1.0.0.
 - The bundles keep their 1.0.0 file names, so CDN URLs that point to the ESM files keep working after an upgrade.
 - `attw` runs with its `esm-only` profile, which ignores the CommonJS resolution warnings that this decision causes.
