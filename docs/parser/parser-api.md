@@ -91,7 +91,7 @@ A method instruction is composed of up to 3 parts:
 The `Parser` class provides a few strategies on how to parse [basic](#basic-instructions) and [method instructions](#method-instructions). In the following example, a `Parser` instance is created, and the [parseAll](#parse-all-instructions) method is used to parse all the instructions from a text input of instructions:
 
 ```js
-const { Parser } = require('tablab');
+import { Parser } from 'tablab';
 
 const instructions =
   '1-0 2-0 3-5 1-3 4-5h7 3-5b6 break header(Example Header) ' +
@@ -110,7 +110,7 @@ Check out the [other](#parser-methods) strategies available for parsing instruct
 With your text input of instructions [parsed](#parsing-instructions), use the `writeOnTab` method of the parsed instructions to write each instruction a tablature instance. Check out the example below:
 
 ```js
-const { Parser, Tab } = require('tablab');
+import { Parser, Tab } from 'tablab';
 
 const instructions =
   '1-0 2-0 3-5 1-3 4-5h7 3-5b6 break header(Example Header) ' +
@@ -191,7 +191,7 @@ The fields `failureReasonIdentifier` and `failureMessage` can be used to identif
 The field `childResults` contains the results of each target instruction specifically. It is configured for [method instructions](#method-instructions) that use target instructions and sequentially write them to a tablature. In that sense, it is currently only configured for the [repeat instruction](#method-instruction-repeat). The parsed target instruction related to each child write result can be obtained as shown below:
 
 ```js
-const { Parser, Tab } = require('tablab');
+import { Parser, Tab } from 'tablab';
 
 const instructions = 'repeat (3) { 0-1 1-1 3 2-1 }';
 
@@ -296,10 +296,10 @@ Each one of the method instructions described in the [available method instructi
 |  [Repeat](#method-instruction-repeat)  |           `Repeat`            |          `Repeat`          |
 | [Spacing](#method-instruction-spacing) |         `SetSpacing`          |        `SetSpacing`        |
 
-The `MethodInstruction` enumerator is available to be required, as indicated below:
+The `MethodInstruction` enumerator is available to be imported, as indicated below:
 
 ```js
-const { MethodInstruction } = require('tablab');
+import { MethodInstruction } from 'tablab';
 ```
 
 #### Disabling method instructions
@@ -309,7 +309,7 @@ One of the use cases of the `methodInstructionAlias2IdentifierMap` option is to 
 In the following example, the parser is set to read the [repeat instruction](#method-instruction-repeat) only, under the alias `repeat`. The other aliases described in the [available method instructions section](#available-method-instructions) are disabled, resulting in unidentified method instructions.
 
 ```js
-const { Parser, Tab, MethodInstruction } = require('tablab');
+import { Parser, Tab, MethodInstruction } from 'tablab';
 
 const tab = new Tab();
 const parser = new Parser({
@@ -363,7 +363,7 @@ The `methodInstructionAlias2IdentifierMap` option can also be used to change the
 In the following example, the parser is set to read the [repeat instruction](#method-instruction-repeat) under the alias `r` instead of the default `repeat` alias.
 
 ```js
-const { Parser, Tab, MethodInstruction } = require('tablab');
+import { Parser, Tab, MethodInstruction } from 'tablab';
 
 const tab = new Tab();
 
@@ -423,7 +423,7 @@ Another use case of the `methodInstructionAlias2IdentifierMap` option is to add 
 In the following example, the parser is set to read all the predefined aliases as described in the [available method instructions section](#available-method-instructions) but with one difference: It can also read the [repeat instruction](#method-instruction-repeat) under the alias `r`, besides the default `repeat` alias.
 
 ```js
-const { Parser, Tab, MethodInstruction } = require('tablab');
+import { Parser, Tab, MethodInstruction } from 'tablab';
 
 const tab = new Tab();
 const parser = new Parser({
@@ -484,7 +484,7 @@ Its default value is set to `Parentheses`.
 In the following example, the parser is set to read the arguments of method instructions from within `SquareBrackets` enclosures:
 
 ```js
-const { Parser, Enclosure } = require('tablab');
+import { Parser, Enclosure } from 'tablab';
 
 const parser = new Parser({
   methodInstructionArgsEnclosure: Enclosure.SquareBrackets,
@@ -510,7 +510,7 @@ Its default value is set to `CurlyBrackets`.
 In the following example, the parser is set to read the targets of method instructions from within `AngleBrackets` enclosures:
 
 ```js
-const { Parser, Enclosure } = require('tablab');
+import { Parser, Enclosure } from 'tablab';
 
 const parser = new Parser({
   methodInstructionTargetsEnclosure: Enclosure.AngleBrackets,
@@ -533,7 +533,7 @@ A parser instance exposes the following methods to parse the instructions from a
 The `parseOne` method is responsible for parsing only the first instruction from a text input of instructions.
 
 ```js
-const { Parser } = require('tablab');
+import { Parser } from 'tablab';
 
 const parser = new Parser();
 
@@ -545,7 +545,7 @@ const parsedInstruction = parser.parseOne('1-0');
 The `parseOneAsync` method is the asynchronous implementation of the `parseOne` method. It returns a `Promise` that will resolve to the parsed instruction.
 
 ```js
-const { Parser } = require('tablab');
+import { Parser } from 'tablab';
 
 const parser = new Parser();
 
@@ -559,7 +559,7 @@ parser.parseOneAsync('1-0').then((parsedInstruction) => {
 The `parseAll` method is responsible for parsing all the instructions from a text input of instructions, returning an array of parsed instructions.
 
 ```js
-const { Parser } = require('tablab');
+import { Parser } from 'tablab';
 
 const parser = new Parser();
 
@@ -577,7 +577,7 @@ parsedInstructions.forEach((parsedInstruction) => {
 The `parseAllAsync` method is the asynchronous implementation of the `parseAll` method. It returns a `Promise` that will resolve to the array of parsed instructions.
 
 ```js
-const { Parser } = require('tablab');
+import { Parser } from 'tablab';
 
 const parser = new Parser();
 

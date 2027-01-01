@@ -42,7 +42,7 @@ Check out the `Tab` class [usage documentation](docs/tab/tab-api.md) for more in
 Below, an example of how the `Tab` class can be used to write a tablature:
 
 ```js
-const { Tab, Note } = require('tablab');
+import { Tab, Note } from 'tablab';
 
 const cMajorChord = [
   new Note(1, '0'),
@@ -144,7 +144,7 @@ Check out the `Parser` class [usage documentation](docs/parser/parser-api.md) fo
 Below, an example of how the `Parser` class can be used with the `Tab` class to write a tablature:
 
 ```js
-const { Tab, Parser } = require('tablab');
+import { Tab, Parser } from 'tablab';
 
 const instructions =
   'header(Simple Notes Example) 1-0 spacing(2) ' +
