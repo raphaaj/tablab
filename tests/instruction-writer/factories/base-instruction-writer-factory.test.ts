@@ -749,7 +749,7 @@ describe(`[${BaseInstructionWriterFactory.name}]`, () => {
       const oldGetInstructionWriterForMethodInstruction =
         testInstructionWriterFactoryBasePrototype._getInstructionWriterForMethodInstruction;
 
-      const getInstructionWriterForMethodInstructionSpy = jest
+      const getInstructionWriterForMethodInstructionSpy = vi
         .spyOn(
           testInstructionWriterFactoryBasePrototype,
           '_getInstructionWriterForMethodInstruction'

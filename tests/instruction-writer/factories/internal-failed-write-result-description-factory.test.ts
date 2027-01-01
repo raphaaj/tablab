@@ -65,7 +65,7 @@ describe(`[${InternalFailedWriteResultDescriptionFactory}]`, () => {
     it('should get a description from a function template', () => {
       const invalidInstructionReason = InvalidInstructionReason.UnknownReason;
       const expectedDescription = 'description string template';
-      const descriptionTemplate = jest.fn(() => expectedDescription);
+      const descriptionTemplate = vi.fn(() => expectedDescription);
 
       const descriptionTemplateProvider = getEmptyDescriptionTemplateProvider();
       descriptionTemplateProvider[invalidInstructionReason] = descriptionTemplate;

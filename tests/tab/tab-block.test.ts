@@ -517,7 +517,7 @@ describe(`[${TabBlock.name}]`, () => {
       const fret = '1/2';
       const noteToWrite = new Note(string, fret);
 
-      tabBlock.writeParallelNotes = jest.fn(tabBlock.writeParallelNotes);
+      tabBlock.writeParallelNotes = vi.fn(tabBlock.writeParallelNotes);
       tabBlock.writeNote(noteToWrite);
 
       expect(tabBlock.writeParallelNotes).toHaveBeenCalledWith([noteToWrite]);

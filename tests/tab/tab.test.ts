@@ -92,7 +92,7 @@ describe(`[${Tab.name}]`, () => {
       const tab = new Tab();
       const lastTabBlock = tab.blocks[tab.blocks.length - 1];
 
-      lastTabBlock.addSpacing = jest.fn();
+      lastTabBlock.addSpacing = vi.fn();
       tab.addSpacing(spacing);
 
       expect(lastTabBlock.addSpacing).toHaveBeenCalledWith(spacing);
@@ -104,7 +104,7 @@ describe(`[${Tab.name}]`, () => {
       const blockLength = 50;
       const tab = new Tab();
 
-      tab.blocks.forEach((block) => (block.format = jest.fn()));
+      tab.blocks.forEach((block) => (block.format = vi.fn()));
       tab.format(blockLength);
 
       tab.blocks.forEach((block) => {
@@ -119,7 +119,7 @@ describe(`[${Tab.name}]`, () => {
       const tab = new Tab();
       const lastTabBlock = tab.blocks[tab.blocks.length - 1];
 
-      lastTabBlock.removeSpacing = jest.fn();
+      lastTabBlock.removeSpacing = vi.fn();
       tab.removeSpacing(spacing);
 
       expect(lastTabBlock.removeSpacing).toHaveBeenCalledWith(spacing);
@@ -132,7 +132,7 @@ describe(`[${Tab.name}]`, () => {
       const tab = new Tab();
       const lastTabBlock = tab.blocks[tab.blocks.length - 1];
 
-      lastTabBlock.writeFooter = jest.fn();
+      lastTabBlock.writeFooter = vi.fn();
       tab.writeFooter(footer);
 
       expect(lastTabBlock.writeFooter).toHaveBeenCalledWith(footer);
@@ -145,7 +145,7 @@ describe(`[${Tab.name}]`, () => {
       const tab = new Tab();
       const lastTabBlock = tab.blocks[tab.blocks.length - 1];
 
-      lastTabBlock.writeHeader = jest.fn();
+      lastTabBlock.writeHeader = vi.fn();
       tab.writeHeader(header);
 
       expect(lastTabBlock.writeHeader).toHaveBeenCalledWith(header);
@@ -158,7 +158,7 @@ describe(`[${Tab.name}]`, () => {
       const tab = new Tab();
       const lastTabBlock = tab.blocks[tab.blocks.length - 1];
 
-      lastTabBlock.writeNote = jest.fn();
+      lastTabBlock.writeNote = vi.fn();
       tab.writeNote(note);
 
       expect(lastTabBlock.writeNote).toHaveBeenCalledWith(note);
@@ -171,7 +171,7 @@ describe(`[${Tab.name}]`, () => {
       const tab = new Tab();
       const lastTabBlock = tab.blocks[tab.blocks.length - 1];
 
-      lastTabBlock.writeParallelNotes = jest.fn();
+      lastTabBlock.writeParallelNotes = vi.fn();
       tab.writeParallelNotes(notes);
 
       expect(lastTabBlock.writeParallelNotes).toHaveBeenCalledWith(notes);

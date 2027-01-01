@@ -11,7 +11,7 @@ updates:
           - 'minor'
           - 'patch'
     ignore:
-      # Blocked by ts-jest and typescript-eslint, which don't support TypeScript 7 yet.
+      # Blocked by typescript-eslint, which doesn't support TypeScript 7 yet.
       - dependency-name: 'typescript'
         update-types: ['version-update:semver-major']
       # Blocked by rollup-plugin-dts, which doesn't support Rollup 5 yet.

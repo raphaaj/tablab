@@ -123,7 +123,7 @@ describe(`[${TabElement.name}]`, () => {
         const spacing = 1;
         const tabElement = new TestTabElement({ spacing: oldSpacingValue });
 
-        tabElement.onSpacingChange = jest.fn(tabElement.onSpacingChange);
+        tabElement.onSpacingChange = vi.fn(tabElement.onSpacingChange);
         tabElement.spacing = spacing;
 
         expect(tabElement.onSpacingChange).toHaveBeenCalledWith(oldSpacingValue, spacing);

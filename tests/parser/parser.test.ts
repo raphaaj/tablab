@@ -369,7 +369,7 @@ describe(`[${Parser.name}]`, () => {
       it('should parse one instrunction asynchronously with the default index reference if none is provided', async () => {
         const instructions = '   ';
 
-        parser.parseOne = jest.fn();
+        parser.parseOne = vi.fn();
         await parser.parseOneAsync(instructions);
 
         expect(parser.parseOne).toHaveBeenCalledWith(instructions, undefined);
@@ -378,7 +378,7 @@ describe(`[${Parser.name}]`, () => {
       it('should parse one instrunction asynchronously with the given index reference when provided', async () => {
         const instructions = '   ';
 
-        parser.parseOne = jest.fn();
+        parser.parseOne = vi.fn();
         await parser.parseOneAsync(instructions, GLOBAL_INDEX_REFERENCE);
 
         expect(parser.parseOne).toHaveBeenCalledWith(instructions, GLOBAL_INDEX_REFERENCE);
@@ -387,7 +387,7 @@ describe(`[${Parser.name}]`, () => {
       it('should reject if an error occurs while parsing the instruction', async () => {
         const parseError = new Error();
 
-        parser.parseOne = jest.fn(() => {
+        parser.parseOne = vi.fn(() => {
           throw parseError;
         });
 
@@ -462,14 +462,14 @@ describe(`[${Parser.name}]`, () => {
 
     describe('[parseAllAsync]', () => {
       it('should parse all instructions asynchronously with the default index reference if none is provided', async () => {
-        parser.parseAll = jest.fn();
+        parser.parseAll = vi.fn();
         await parser.parseAllAsync(instructions);
 
         expect(parser.parseAll).toHaveBeenCalledWith(instructions, undefined);
       });
 
       it('should parse all instructions asynchronously with the given index reference when provided', async () => {
-        parser.parseAll = jest.fn();
+        parser.parseAll = vi.fn();
         await parser.parseAllAsync(instructions, GLOBAL_INDEX_REFERENCE);
 
         expect(parser.parseAll).toHaveBeenCalledWith(instructions, GLOBAL_INDEX_REFERENCE);
@@ -478,7 +478,7 @@ describe(`[${Parser.name}]`, () => {
       it('should reject if an error occurs while parsing the instructions', async () => {
         const parseError = new Error();
 
-        parser.parseAll = jest.fn(() => {
+        parser.parseAll = vi.fn(() => {
           throw parseError;
         });
 

@@ -32,7 +32,7 @@ describe(`[${NoteInstructionWriter.name}]`, () => {
       const instructionWriter = new NoteInstructionWriter({ parsedInstruction, note });
       const tab = new Tab();
 
-      tab.writeNote = jest.fn();
+      tab.writeNote = vi.fn();
       const writeResult = instructionWriter.writeOnTab(tab);
 
       expect(tab.writeNote).toHaveBeenCalledWith(note);
@@ -49,7 +49,7 @@ describe(`[${NoteInstructionWriter.name}]`, () => {
       const instructionWriter = new NoteInstructionWriter({ parsedInstruction, note });
       const tab = new Tab();
 
-      tab.writeNote = jest.fn();
+      tab.writeNote = vi.fn();
       const writeResult = instructionWriter.writeOnTab(tab);
 
       expect(tab.writeNote).not.toHaveBeenCalled();

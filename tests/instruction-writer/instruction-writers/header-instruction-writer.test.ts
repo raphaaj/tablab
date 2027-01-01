@@ -51,7 +51,7 @@ describe(`[${HeaderInstructionWriter.name}]`, () => {
       const instructionWriter = new HeaderInstructionWriter({ parsedInstruction, header });
       const tab = new Tab();
 
-      tab.writeHeader = jest.fn();
+      tab.writeHeader = vi.fn();
       const writeResult = instructionWriter.writeOnTab(tab);
 
       expect(tab.writeHeader).toHaveBeenCalledWith(header);

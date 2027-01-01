@@ -47,7 +47,7 @@ describe(`[${BreakInstructionWriter.name}]`, () => {
       const instructionWriter = new BreakInstructionWriter({ parsedInstruction });
       const tab = new Tab();
 
-      tab.addBlock = jest.fn();
+      tab.addBlock = vi.fn();
       const writeResult = instructionWriter.writeOnTab(tab);
 
       expect(tab.addBlock).toHaveBeenCalled();
