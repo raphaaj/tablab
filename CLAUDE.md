@@ -5,20 +5,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```sh
+# Install (pnpm 12)
+pnpm install                 # install dependencies
+
 # Test
-npm test                    # run all tests
-npx jest <pattern>          # run single test file, e.g. npx jest parser
-npm run test:coverage       # tests + coverage report
+pnpm test                    # run all tests
+pnpm exec jest <pattern>     # run single test file, e.g. pnpm exec jest parser
+pnpm run test:coverage       # tests + coverage report
 
 # Lint & format
-npm run lint                # ESLint (src + tests)
-npm run lint:fix            # ESLint with auto-fix
-npm run prettier:check      # check formatting
-npm run prettier:write      # apply formatting
+pnpm run lint                # ESLint (src + tests)
+pnpm run lint:fix            # ESLint with auto-fix
+pnpm run prettier:check      # check formatting
+pnpm run prettier:write      # apply formatting
 
 # Build
-npm run build               # compile via Rollup → lib/
-npm run api-docs            # generate TypeDoc API docs → api-docs/
+pnpm run build               # compile via Rollup → lib/
+pnpm run api-docs            # generate TypeDoc API docs → api-docs/
 ```
 
 ## Architecture

@@ -28,6 +28,12 @@ With [node](https://nodejs.org/en/) installed, run
 npm install tablab
 ```
 
+or, with [pnpm](https://pnpm.io/),
+
+```shell
+pnpm add tablab
+```
+
 ## Usage
 
 ### Writing a tablature step by step
