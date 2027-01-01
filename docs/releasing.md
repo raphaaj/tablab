@@ -27,7 +27,7 @@ No npm token is stored in GitHub.
 
 ## Release a version
 
-1. On an up-to-date `main`, add a `## [x.y.z] - (yyyy-mm-dd)` entry to `CHANGELOG.md` and commit it. The version command refuses to run with uncommitted changes.
+1. On an up-to-date `main`, make sure `CHANGELOG.md` has an entry for the version, and set its release date. Replace `(Unreleased)` in the heading so that it reads `## [x.y.z] - (YYYY-MM-DD)`, for example `## [1.0.0] - (2024-11-03)`. Commit the change, because the version command refuses to run with uncommitted changes.
 
 2. Set the version. This updates `package.json`, commits it as `chore(release): x.y.z`, and creates the tag `vx.y.z`:
 
@@ -41,7 +41,7 @@ No npm token is stored in GitHub.
    git push --atomic origin main vx.y.z
    ```
 
-4. Wait for the **Release** workflow to pass. It stops before uploading if the tag and package version differ, if the changelog has no entry for the version, or if any check fails.
+4. Wait for the **Release** workflow to pass. It stops before uploading if the tag and package version differ, if the changelog has no dated entry for the version, or if any check fails.
 
 5. Inspect the staged package, then [approve](#approve) or [reject](#reject) it.
 
