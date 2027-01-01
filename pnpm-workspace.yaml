@@ -1,0 +1,3 @@
+allowBuilds:
+  # Only builds from source when no prebuilt binary exists, so its install script isn't needed.
+  '@parcel/watcher': false
