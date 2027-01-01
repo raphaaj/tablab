@@ -14,6 +14,8 @@ Tablab is a javascript library to write tablatures. It provides two different wa
 ## Table of Content <!-- omit in toc -->
 
 - [Install](#install)
+  - [Requirements](#requirements)
+  - [Loading in a browser](#loading-in-a-browser)
 - [Usage](#usage)
   - [Writing a tablature step by step](#writing-a-tablature-step-by-step)
   - [Writing a tablature from a text input of instructions](#writing-a-tablature-from-a-text-input-of-instructions)
@@ -32,6 +34,33 @@ or, with [pnpm](https://pnpm.io/),
 
 ```shell
 pnpm add tablab
+```
+
+### Requirements
+
+Tablab supports Node 24 and later. It is published only as an ES module, compiled to ES2022, and includes its TypeScript types.
+
+If you are upgrading from 1.0.0, or need CommonJS, UMD or IIFE bundles, see the [changelog](CHANGELOG.md#migrating-from-100).
+
+### Loading in a browser
+
+To use Tablab without a build step, import the minified bundle from a CDN in a module script:
+
+```html
+<pre id="tab"></pre>
+
+<script type="module">
+  import { Tab, Note } from 'https://cdn.jsdelivr.net/npm/tablab@2/lib/index.es.min.mjs';
+
+  const tab = new Tab();
+
+  tab.writeHeader('Browser Example').writeNote(new Note(1, '0')).writeNote(new Note(2, '1'));
+
+  document.getElementById('tab').textContent = tab
+    .format(50)
+    .map((block) => block.join('\n'))
+    .join('\n\n');
+</script>
 ```
 
 ## Usage
